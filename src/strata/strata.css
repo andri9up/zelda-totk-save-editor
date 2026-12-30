@@ -1,0 +1,65 @@
+.strata {
+  position: relative;
+  overflow: hidden;
+  background: var(--sky-top);
+  touch-action: pan-y;
+}
+.strata.is-hot { cursor: pointer; }
+.strata canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.strata-layers { list-style: none; margin: 0; padding: 0; }
+.strata-layers li {
+  position: absolute;
+  left: var(--gutter);
+  font: 560 15px/1 var(--display);
+  font-variation-settings: var(--flare);
+  color: var(--ink);
+  text-shadow: 0 1px 6px rgba(4, 18, 18, 0.75);
+}
+.strata-tip {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  z-index: 2;
+  display: grid;
+  gap: 1px;
+  width: max-content;
+  max-width: 260px;
+  padding: 9px 12px 10px;
+  background: var(--well);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  box-shadow: 0 10px 24px -8px rgba(2, 12, 12, 0.8);
+  font-size: 13px;
+  line-height: 1.35;
+  color: var(--soft);
+  pointer-events: none;
+  transform: translate(14px, -50%);
+}
+.strata-tip-left { transform: translate(calc(-100% - 14px), -50%); }
+.strata-tip strong { color: var(--ink); font-weight: 620; }
+.strata-link {
+  position: absolute;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 9px 3px 6px;
+  border-radius: 99px;
+  background: var(--brass);
+  color: var(--on-brass);
+  font-size: 12.5px;
+  font-weight: 680;
+  line-height: 1.2;
+  transform: translate(-50%, calc(-100% - 8px));
+  pointer-events: none;
+}
+.strata-link::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: -7px;
+  width: 2px;
+  height: 7px;
+  margin-left: -1px;
+  background: var(--brass);
+}
